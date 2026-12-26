@@ -3,151 +3,219 @@
 <html lang="tk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gutlag we çakylyk ❤️</title>
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
  font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#ffe0ec,#fff5f8);
- color:#633849;
+ background:linear-gradient(135deg,#ffe1ed,#fff8fb);
+ color:#65364b;
  text-align:center;
 }
-header{padding:35px 15px}
+header{padding:35px 15px 20px}
+.logo{font-size:48px}
 h1{color:#d63375;font-size:32px}
 p{line-height:1.6}
 .container{
- max-width:480px;
+ max-width:500px;
  margin:15px auto;
- padding:25px;
+ padding:25px 20px;
  background:white;
- border-radius:24px;
- box-shadow:0 8px 25px #e9a9c5;
+ border-radius:28px;
+ box-shadow:0 8px 30px #e9b5ca;
 }
 input,textarea,select{
  width:100%;
- padding:13px;
+ padding:15px;
  margin:9px 0;
- border:1px solid #efb4cc;
- border-radius:12px;
+ border:1px solid #edb5ca;
+ border-radius:13px;
  font-size:16px;
+ background:#fffafd;
 }
 button{
- background:#e84c88;
+ background:#e84989;
  color:white;
  border:0;
  padding:14px 22px;
  border-radius:25px;
  font-size:16px;
- margin:8px;
+ margin:8px 3px;
  cursor:pointer;
 }
-button:hover{background:#c92e70}
+button:active{transform:scale(.97)}
+.templates{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.template{
+ padding:17px 5px;
+ border:2px solid #f3d0df;
+ border-radius:15px;
+ background:#fff8fb;
+ cursor:pointer;
+}
+.template.active{
+ border-color:#e84989;
+ background:#ffe5ef;
+}
+.heart{font-size:35px;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
 #result{
  display:none;
- background:#fff0f6;
- padding:20px;
- border-radius:18px;
  margin-top:20px;
+ padding:20px;
+ border-radius:20px;
+ background:linear-gradient(135deg,#fff0f6,#ffe0ec);
 }
+.envelope{
+ font-size:85px;
+ cursor:pointer;
+ padding:20px;
+}
+#letter{display:none}
 footer{padding:25px;color:#a66b83}
-.heart{font-size:35px;animation:pulse 1s infinite}
-@keyframes pulse{
- 50%{transform:scale(1.25)}
-}
 </style>
 </head>
 <body>
 
 <header>
-<div class="heart">💌</div>
+<div class="logo">💌</div>
 <h1>Gutlag we çakylyk</h1>
-<p>Ýakynlaryň üçin owadan çakylyklar döred!</p>
+<p>Ýakynlaryň üçin iň owadan çakylyklary döret!</p>
 </header>
 
 <div class="container">
-<h2>❤️ Täze çakylyk döret</h2>
+<h2>✨ Çakylyk görnüşini saýla</h2>
+
+<div class="templates">
+<div class="template active" onclick="choose('Söýgi çakylygy ❤️',this)">❤️<br>Söýgi</div>
+<div class="template" onclick="choose('Doglan gün 🎂',this)">🎂<br>Doglan gün</div>
+<div class="template" onclick="choose('Toý çakylygy 💍',this)">💍<br>Toý</div>
+<div class="template" onclick="choose('Dostluk 💐',this)">💐<br>Dostluk</div>
+<div class="template" onclick="choose('Baýram gutlagy 🎉',this)">🎉<br>Baýram</div>
+<div class="template" onclick="choose('Ýörite hat 💌',this)">💌<br>Ýörite hat</div>
+</div>
+
+<h2>💗 Çakylygyňy taýýarla</h2>
 
 <input id="sender" placeholder="Seniň adyň">
 <input id="receiver" placeholder="Kimi çagyrýarsyň?">
 
-<select id="type">
-<option>Duşuşyga çakylyk ❤️</option>
-<option>Doglan gün 🎂</option>
-<option>Toý çakylygy 💍</option>
-<option>Dostluk 💐</option>
-<option>Baýram gutlagy 🎉</option>
-</select>
-
+<input id="type" value="Söýgi çakylygy ❤️" readonly>
 <input id="date" type="date">
+
 <textarea id="message" rows="4"
-placeholder="Ýörite ýazgyňy ýaz..."></textarea>
+placeholder="Ýörite sözleriňi ýaz..."></textarea>
 
 <button onclick="createCard()">Çakylyk döret 💌</button>
 
 <div id="result">
-<div class="heart">❤️</div>
+<div class="heart">💗</div>
+<div class="envelope" onclick="openLetter()">💌</div>
+<p>Hatymy açmak üçin konwerte bas!</p>
+
+<div id="letter">
 <h2 id="heading"></h2>
 <p id="details"></p>
 <p id="words"></p>
-<button onclick="shareCard()">Linki paýlaş 🔗</button>
+<p>❤️ Seni garaşýaryn!</p>
+</div>
+
+<button onclick="shareCard()">🔗 Çakylygyň linkini paýlaş</button>
 </div>
 </div>
 
 <footer>
 © 2026 Gutlag we çakylyk ❤️
+<br>Ýakynlaryňy begendir!
 </footer>
 
 <script>
-const params=new URLSearchParams(location.search);
+let selected="Söýgi çakylygy ❤️";
+
+function choose(value,el){
+ selected=value;
+ document.getElementById("type").value=value;
+ document.querySelectorAll(".template").forEach(x=>x.classList.remove("active"));
+ el.classList.add("active");
+}
 
 function createCard(){
- const data={
- sender:document.getElementById('sender').value,
- receiver:document.getElementById('receiver').value,
- type:document.getElementById('type').value,
- date:document.getElementById('date').value,
- message:document.getElementById('message').value
+ const d={
+ sender:document.getElementById("sender").value.trim(),
+ receiver:document.getElementById("receiver").value.trim(),
+ type:selected,
+ date:document.getElementById("date").value,
+ message:document.getElementById("message").value.trim()
  };
 
- if(!data.sender || !data.receiver){
-  alert("Adyňyzy we kimi çagyrýandygyňyzy ýazyň!");
-  return;
+ if(!d.sender||!d.receiver){
+ alert("Adyňyzy we kimi çagyrýandygyňyzy ýazyň!");
+ return;
  }
 
- document.getElementById('heading').textContent=
- data.receiver+", seni çagyrýaryn! ❤️";
- document.getElementById('details').textContent=
- data.sender+" tarapyndan: "+data.type+
- (data.date?" Sene: "+data.date:"");
- document.getElementById('words').textContent=data.message;
-
- document.getElementById('result').style.display='block';
-
  const url=new URL(location.href);
- Object.entries(data).forEach(([k,v])=>url.searchParams.set(k,v));
+ url.search="";
+ Object.entries(d).forEach(([k,v])=>url.searchParams.set(k,v));
+
+ document.getElementById("heading").textContent=
+ d.receiver+", seni çagyrýaryn! ❤️";
+ document.getElementById("details").textContent=
+ d.sender+" tarapyndan: "+d.type+
+ (d.date?" Sene: "+d.date:"");
+ document.getElementById("words").textContent=d.message;
+
+ document.getElementById("result").style.display="block";
+ document.getElementById("letter").style.display="none";
+ document.querySelector(".envelope").style.display="block";
+
+ window.invitationUrl=url.href;
  history.replaceState(null,"",url);
 }
 
-function shareCard(){
+function openLetter(){
+ document.getElementById("letter").style.display="block";
+ document.querySelector(".envelope").style.display="none";
+}
+
+async function shareCard(){
+ if(!window.invitationUrl){
+ alert("Ilki çakylyk dörediň!");
+ return;
+ }
  if(navigator.share){
-  navigator.share({
-   title:"Seni çakylyk garaşýar ❤️",
-   url:location.href
-  });
+ try{
+ await navigator.share({
+ title:"Saňa ýörite çakylyk ❤️",
+ text:"Seni çakylyk garaşýar!",
+ url:window.invitationUrl
+ });
+ }catch(e){}
  }else{
-  navigator.clipboard.writeText(location.href)
-  .then(()=>alert("Link göçürildi!"));
+ try{
+ await navigator.clipboard.writeText(window.invitationUrl);
+ alert("Link göçürildi!");
+ }catch(e){
+ prompt("Linki göçür:",window.invitationUrl);
+ }
  }
 }
 
-if(params.has('sender') && params.has('receiver')){
- document.getElementById('sender').value=params.get('sender');
- document.getElementById('receiver').value=params.get('receiver');
- document.getElementById('type').value=params.get('type') || '';
- document.getElementById('date').value=params.get('date') || '';
- document.getElementById('message').value=params.get('message') || '';
+const params=new URLSearchParams(location.search);
+
+if(params.has("sender")&&params.has("receiver")){
+ document.getElementById("sender").value=params.get("sender");
+ document.getElementById("receiver").value=params.get("receiver");
+ document.getElementById("date").value=params.get("date")||"";
+ document.getElementById("message").value=params.get("message")||"";
+ selected=params.get("type")||selected;
+ document.getElementById("type").value=selected;
+
+ document.querySelector(".container").scrollIntoView();
  createCard();
 }
 </script>
