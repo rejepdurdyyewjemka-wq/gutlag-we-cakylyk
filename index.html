@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gutlag we çakylyk ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#ffe0ec,#fff5f8);
+ color:#633849;
+ text-align:center;
+}
+header{padding:35px 15px}
+h1{color:#d63375;font-size:32px}
+p{line-height:1.6}
+.container{
+ max-width:480px;
+ margin:15px auto;
+ padding:25px;
+ background:white;
+ border-radius:24px;
+ box-shadow:0 8px 25px #e9a9c5;
+}
+input,textarea,select{
+ width:100%;
+ padding:13px;
+ margin:9px 0;
+ border:1px solid #efb4cc;
+ border-radius:12px;
+ font-size:16px;
+}
+button{
+ background:#e84c88;
+ color:white;
+ border:0;
+ padding:14px 22px;
+ border-radius:25px;
+ font-size:16px;
+ margin:8px;
+ cursor:pointer;
+}
+button:hover{background:#c92e70}
+#result{
+ display:none;
+ background:#fff0f6;
+ padding:20px;
+ border-radius:18px;
+ margin-top:20px;
+}
+footer{padding:25px;color:#a66b83}
+.heart{font-size:35px;animation:pulse 1s infinite}
+@keyframes pulse{
+ 50%{transform:scale(1.25)}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="heart">💌</div>
+<h1>Gutlag we çakylyk</h1>
+<p>Ýakynlaryň üçin owadan çakylyklar döred!</p>
+</header>
+
+<div class="container">
+<h2>❤️ Täze çakylyk döret</h2>
+
+<input id="sender" placeholder="Seniň adyň">
+<input id="receiver" placeholder="Kimi çagyrýarsyň?">
+
+<select id="type">
+<option>Duşuşyga çakylyk ❤️</option>
+<option>Doglan gün 🎂</option>
+<option>Toý çakylygy 💍</option>
+<option>Dostluk 💐</option>
+<option>Baýram gutlagy 🎉</option>
+</select>
+
+<input id="date" type="date">
+<textarea id="message" rows="4"
+placeholder="Ýörite ýazgyňy ýaz..."></textarea>
+
+<button onclick="createCard()">Çakylyk döret 💌</button>
+
+<div id="result">
+<div class="heart">❤️</div>
+<h2 id="heading"></h2>
+<p id="details"></p>
+<p id="words"></p>
+<button onclick="shareCard()">Linki paýlaş 🔗</button>
+</div>
+</div>
+
+<footer>
+© 2026 Gutlag we çakylyk ❤️
+</footer>
+
+<script>
+const params=new URLSearchParams(location.search);
+
+function createCard(){
+ const data={
+ sender:document.getElementById('sender').value,
+ receiver:document.getElementById('receiver').value,
+ type:document.getElementById('type').value,
+ date:document.getElementById('date').value,
+ message:document.getElementById('message').value
+ };
+
+ if(!data.sender || !data.receiver){
+  alert("Adyňyzy we kimi çagyrýandygyňyzy ýazyň!");
+  return;
+ }
+
+ document.getElementById('heading').textContent=
+ data.receiver+", seni çagyrýaryn! ❤️";
+ document.getElementById('details').textContent=
+ data.sender+" tarapyndan: "+data.type+
+ (data.date?" Sene: "+data.date:"");
+ document.getElementById('words').textContent=data.message;
+
+ document.getElementById('result').style.display='block';
+
+ const url=new URL(location.href);
+ Object.entries(data).forEach(([k,v])=>url.searchParams.set(k,v));
+ history.replaceState(null,"",url);
+}
+
+function shareCard(){
+ if(navigator.share){
+  navigator.share({
+   title:"Seni çakylyk garaşýar ❤️",
+   url:location.href
+  });
+ }else{
+  navigator.clipboard.writeText(location.href)
+  .then(()=>alert("Link göçürildi!"));
+ }
+}
+
+if(params.has('sender') && params.has('receiver')){
+ document.getElementById('sender').value=params.get('sender');
+ document.getElementById('receiver').value=params.get('receiver');
+ document.getElementById('type').value=params.get('type') || '';
+ document.getElementById('date').value=params.get('date') || '';
+ document.getElementById('message').value=params.get('message') || '';
+ createCard();
+}
+</script>
+</body>
+</html>
